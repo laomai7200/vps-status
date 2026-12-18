@@ -2,7 +2,15 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" id="vpMeta" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function(){
+      if (window.innerWidth >= 880 && window.innerWidth <= 1040 && window.innerHeight <= 600 && window.innerWidth > window.innerHeight) {
+        var vp = document.getElementById('vpMeta');
+        if (vp) vp.setAttribute('content', 'width=1380');
+      }
+    })();
+  </script>
   <title>Trên Tầng Mây · Bảng Trạng Thái Đám Mây 24/24</title>
   <style>
     :root {
@@ -206,10 +214,17 @@
     }
     tickClock(); setInterval(tickClock, 1000);
 
+    function fetchWithTimeout(url, ms) {
+      if (typeof AbortController === 'undefined') return fetch(url, { cache:'no-store' });
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), ms);
+      return fetch(url, { cache:'no-store', signal: ctrl.signal }).finally(() => clearTimeout(tid));
+    }
+
     async function liveProbe(url) {
       const t0 = performance.now();
       try {
-        const res = await fetch(url + '?t=' + Date.now(), { cache:'no-store', signal: AbortSignal.timeout(7000) });
+        const res = await fetchWithTimeout(url + '?t=' + Date.now(), 7000);
         const ms = Math.round(performance.now() - t0);
         if (!res.ok) return { ok:false, status:res.status, ms, node:null };
         let node = null;
@@ -222,7 +237,7 @@
 
     async function refreshAll() {
       const [cloudRes, wLive, pLive, z2Live] = await Promise.all([
-        fetch('./status.json?t=' + Date.now(), { cache:'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+        fetchWithTimeout('./status.json?t=' + Date.now(), 7000).then(r => r.ok ? r.json() : null).catch(() => null),
         liveProbe('https://trentangmay.com/api/health'),
         liveProbe('https://dien.trentangmay.com/api/health'),
         liveProbe('https://banmay-zalo.trentangmay.com/api/muse-zalo/health'),
