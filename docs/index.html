@@ -7,11 +7,11 @@
     (function(){
       if (window.innerWidth >= 880 && window.innerWidth <= 1040 && window.innerHeight <= 600 && window.innerWidth > window.innerHeight) {
         var vp = document.getElementById('vpMeta');
-        if (vp) vp.setAttribute('content', 'width=1380');
+        if (vp) vp.setAttribute('content', 'width=1440');
       }
     })();
   </script>
-  <title>Trên Tầng Mây · Bảng Trạng Thái Đám Mây 24/24</title>
+  <title>Trên Tầng Mây · Cloud Monitor 24/24</title>
   <style>
     :root {
       --bg:#f1f5f9; --panel:#ffffff; --panel-2:#f8fafc; --border:#e2e8f0;
@@ -34,161 +34,238 @@
       --shadow:0 4px 16px rgba(0,0,0,.35);
     }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:var(--sans); background:var(--bg); color:var(--ink); min-height:100vh; padding:16px 20px; }
-    .wrap { max-width:1360px; margin:0 auto; display:flex; flex-direction:column; gap:14px; }
-    header { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:12px 18px; box-shadow:var(--shadow); }
-    .brand { display:flex; align-items:center; gap:12px; }
-    .logo { width:40px; height:40px; border-radius:11px; background:linear-gradient(135deg,#0284c7,#059669); display:grid; place-items:center; color:#fff; font-weight:800; font-size:18px; }
-    .bt { font-size:18px; font-weight:800; letter-spacing:-.01em; }
-    .bs { font-size:12.5px; color:var(--ink-3); margin-top:2px; }
-    .h-right { display:flex; align-items:center; gap:10px; }
-    .btn { background:var(--panel-2); color:var(--ink); border:1px solid var(--border); border-radius:10px; padding:7px 12px; font-size:13px; font-weight:700; cursor:pointer; }
+    body { font-family:var(--sans); background:var(--bg); color:var(--ink); min-height:100vh; padding:12px 16px; }
+    .app { max-width:1680px; margin:0 auto; display:flex; flex-direction:column; gap:10px; }
+
+    header { display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:10px 16px; box-shadow:var(--shadow); flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .logo { width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,#0284c7,#059669); display:grid; place-items:center; color:#fff; font-weight:800; font-size:17px; }
+    .bt { font-size:17px; font-weight:800; }
+    .bs { font-size:12px; color:var(--ink-3); margin-top:1px; }
+    .hr { display:flex; align-items:center; gap:10px; }
+    .btn { background:var(--panel-2); color:var(--ink); border:1px solid var(--border); border-radius:10px; padding:6px 12px; font-size:12.5px; font-weight:700; cursor:pointer; }
+    .sbadge { display:inline-flex; align-items:center; gap:7px; padding:6px 13px; border-radius:999px; font-size:13px; font-weight:800; border:1.5px solid var(--ok-bd); background:var(--ok-bg); color:var(--ok); }
+    .sbadge.warn { border-color:var(--warn-bd); background:var(--warn-bg); color:var(--warn); }
+    .sbadge.crit { border-color:var(--crit-bd); background:var(--crit-bg); color:var(--crit); }
+    .sbadge .dot { width:9px; height:9px; border-radius:50%; background:currentColor; }
     .clk { text-align:right; font-family:var(--mono); }
-    .clk .t { font-size:18px; font-weight:800; }
-    .clk .d { font-size:11.5px; color:var(--ink-3); }
+    .clk .t { font-size:18px; font-weight:800; line-height:1.1; }
+    .clk .d { font-size:11px; color:var(--ink-3); }
 
-    .hero { border-radius:18px; padding:18px 22px; border:2px solid var(--ok-bd); background:var(--ok-bg); display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; box-shadow:var(--shadow); }
-    .hero.warn { border-color:var(--warn-bd); background:var(--warn-bg); }
-    .hero.crit { border-color:var(--crit-bd); background:var(--crit-bg); }
-    .hero-l { display:flex; align-items:center; gap:14px; }
-    .pulse { width:16px; height:16px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 6px rgba(5,150,105,.18); flex-shrink:0; }
-    .hero.warn .pulse { background:var(--warn); box-shadow:0 0 0 6px rgba(217,119,6,.22); }
-    .hero.crit .pulse { background:var(--crit); box-shadow:0 0 0 6px rgba(220,38,38,.25); }
-    .hero-title { font-size:22px; font-weight:800; color:var(--ok); }
-    .hero.warn .hero-title { color:var(--warn); }
-    .hero.crit .hero-title { color:var(--crit); }
-    .hero-sub { font-size:14px; color:var(--ink-2); margin-top:4px; }
-    .pill { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; font-size:13px; font-weight:700; border:1px solid var(--border); background:var(--panel); }
+    .inc { display:none; padding:9px 14px; border-radius:12px; border:1.5px solid var(--crit-bd); background:var(--crit-bg); color:var(--crit); font-size:13.5px; font-weight:800; align-items:center; justify-content:space-between; }
+    .inc.show { display:flex; }
 
-    .layers { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-    .card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:14px 16px; box-shadow:var(--shadow); }
-    .layer { border-top:4px solid var(--border); }
-    .layer.ok { border-top-color:var(--ok); }
-    .layer.warn { border-top-color:var(--warn); }
-    .layer.crit { border-top-color:var(--crit); }
-    .layer.blue { border-top-color:var(--blue); }
-    .ctop { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
-    .clbl { font-size:14.5px; font-weight:800; }
-    .chip { font-size:12px; font-weight:700; padding:3px 9px; border-radius:999px; border:1px solid var(--border); background:var(--panel-2); color:var(--ink-3); }
-    .chip.ok { background:var(--ok-bg); color:var(--ok); border-color:var(--ok-bd); }
+    /* 4 Ô KPI TỔNG QUAN GIỐNG HỆT BẢNG PC/ZF4 */
+    .sum-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+    .scard { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:11px 14px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:5px; }
+    .stop { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .slbl { font-size:12.5px; font-weight:700; color:var(--ink-2); }
+    .sval { font-size:24px; font-weight:800; font-family:var(--mono); letter-spacing:-.02em; line-height:1.15; }
+    .sval.txt { font-size:18px; font-family:var(--sans); }
+    .ssub { font-size:11.5px; color:var(--ink-3); }
+
+    .chip { font-size:11.5px; font-weight:700; padding:2.5px 9px; border-radius:999px; border:1px solid var(--border); background:var(--panel-2); color:var(--ink-3); white-space:nowrap; }
+    .chip.up { background:var(--ok-bg); color:var(--ok); border-color:var(--ok-bd); }
     .chip.warn { background:var(--warn-bg); color:var(--warn); border-color:var(--warn-bd); }
-    .chip.crit { background:var(--crit-bg); color:var(--crit); border-color:var(--crit-bd); }
+    .chip.down { background:var(--crit-bg); color:var(--crit); border-color:var(--crit-bd); }
     .chip.blue { background:var(--blue-bg); color:var(--blue); border-color:var(--blue-bd); }
-    .cdesc { font-size:13px; color:var(--ink-2); line-height:1.5; }
 
-    .grid2 { display:grid; grid-template-columns:1.25fr 1fr; gap:14px; }
-    .svc-list { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
-    .svc { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border-radius:12px; border:1px solid var(--border); background:var(--panel-2); }
-    .svc.ok { border-color:var(--ok-bd); background:var(--ok-bg); }
-    .svc.crit { border-color:var(--crit-bd); background:var(--crit-bg); }
-    .svc-l { display:flex; align-items:center; gap:9px; }
-    .dot { width:10px; height:10px; border-radius:50%; background:var(--ink-3); }
-    .svc.ok .dot { background:var(--ok); }
-    .svc.crit .dot { background:var(--crit); }
-    .svc-n { font-size:14px; font-weight:700; }
-    .svc-h { font-size:12px; color:var(--ink-3); }
-    .svc-r { text-align:right; font-family:var(--mono); font-size:12.5px; font-weight:700; }
+    /* BỐ CỤC 2 CỘT TRỌN 1 MÀN HÌNH GIỐNG HỆT BẢNG PC/ZF4 */
+    .wb { display:grid; grid-template-columns:1.5fr 1fr; gap:10px; align-items:stretch; }
+    .wbl, .wbr { display:flex; flex-direction:column; gap:10px; }
 
-    .uptime-bar { display:flex; gap:2px; height:26px; align-items:stretch; margin-top:10px; border-radius:8px; overflow:hidden; }
+    .hgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    .hcard { background:var(--panel); border:1px solid var(--border); border-top:3.5px solid var(--ok); border-radius:14px; padding:11px 13px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:8px; }
+    .hcard.owner { grid-column:1 / -1; }
+    .hcard.warn { border-top-color:var(--warn); }
+    .hcard.down { border-top-color:var(--crit); }
+    .hhead { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+    .hname { font-size:15px; font-weight:800; }
+    .hmeta { font-size:11.5px; color:var(--ink-3); margin-top:1px; }
+
+    .sgrid { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; }
+    .hcard:not(.owner) .sgrid { grid-template-columns:repeat(2,1fr); }
+    .stile { display:flex; align-items:center; justify-content:space-between; gap:6px; padding:7px 9px; border-radius:9px; border:1px solid var(--border); background:var(--panel-2); font-size:12px; font-weight:700; color:var(--ink-3); }
+    .stile.up { border-color:var(--ok-bd); background:var(--ok-bg); color:var(--ok); }
+    .stile.down { border-color:var(--crit-bd); background:var(--crit-bg); color:var(--crit); }
+    .stile-l { display:flex; align-items:center; gap:6px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .sdot { width:7px; height:7px; border-radius:50%; background:currentColor; flex-shrink:0; }
+    .sms { font-family:var(--mono); font-size:11px; opacity:.85; flex-shrink:0; }
+
+    .expand { background:var(--panel-2); border:1.5px dashed var(--border); border-radius:14px; padding:14px; display:flex; flex-direction:column; justify-content:center; gap:6px; }
+    .expand .t { font-size:13.5px; font-weight:800; }
+    .expand .d { font-size:12px; color:var(--ink-3); line-height:1.45; }
+
+    .dprow { display:grid; grid-template-columns:1fr 1.2fr; gap:10px; }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:11px 14px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:7px; }
+    .bhead { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .btitle { font-size:13.5px; font-weight:800; }
+    .bbody { font-size:12.5px; color:var(--ink-2); line-height:1.45; }
+
+    .pipe { display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; }
+    .pnode { flex:1; text-align:center; padding:5px 6px; border-radius:8px; border:1px solid var(--border); background:var(--panel-2); color:var(--ink-3); }
+    .pnode.ok { border-color:var(--ok-bd); background:var(--ok-bg); color:var(--ok); }
+    .pnode.warn { border-color:var(--warn-bd); background:var(--warn-bg); color:var(--warn); }
+    .pnode.crit { border-color:var(--crit-bd); background:var(--crit-bg); color:var(--crit); }
+    .pnode.blue { border-color:var(--blue-bd); background:var(--blue-bg); color:var(--blue); }
+
+    .ubar { display:flex; gap:2px; height:24px; border-radius:7px; overflow:hidden; }
     .ub { flex:1; min-width:2px; border-radius:2px; background:var(--border); }
     .ub.pc { background:var(--ok); }
     .ub.zf4 { background:var(--warn); }
     .ub.down { background:var(--crit); }
     .ub.deg { background:#f97316; }
 
-    .ev-list { display:flex; flex-direction:column; gap:7px; margin-top:10px; max-height:220px; overflow:auto; }
-    .ev { font-size:12.5px; padding:8px 10px; border-radius:10px; border:1px solid var(--border); background:var(--panel-2); display:flex; gap:10px; }
+    .evlist { display:flex; flex-direction:column; gap:6px; }
+    .ev { display:flex; gap:8px; padding:7px 9px; border-radius:9px; font-size:12px; border:1px solid var(--border); background:var(--panel-2); color:var(--ink-2); }
     .ev.crit { border-color:var(--crit-bd); background:var(--crit-bg); color:var(--crit); }
     .ev.warn { border-color:var(--warn-bd); background:var(--warn-bg); color:var(--warn); }
     .ev.ok { border-color:var(--ok-bd); background:var(--ok-bg); color:var(--ok); }
-    .ev-t { font-family:var(--mono); font-weight:700; flex-shrink:0; opacity:.85; }
-    .foot { text-align:center; font-size:12px; color:var(--ink-3); padding:4px 0 8px; }
+    .ev .ts { font-family:var(--mono); font-weight:700; flex-shrink:0; opacity:.85; }
 
-    @media (max-width: 900px) {
-      .layers, .grid2 { grid-template-columns:1fr; }
-      body { padding:10px; }
-      .hero-title { font-size:18px; }
+    @media (max-width: 960px) {
+      .sum-grid, .wb, .hgrid, .dprow { grid-template-columns:1fr; }
+      .sgrid { grid-template-columns:repeat(2,1fr); }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="app">
     <header>
       <div class="brand">
         <div class="logo">☁</div>
         <div>
-          <div class="bt">Trên Tầng Mây · Cloud Monitor 24/24</div>
-          <div class="bs">Bảng theo dõi độc lập trên Đám mây — LUÔN ONLINE kể cả khi nhà mất điện &amp; mất mạng</div>
+          <div class="bt" id="bTitle">Trên Tầng Mây · Cloud Monitor 24/24</div>
+          <div class="bs" id="bSub">Bảng Đám mây độc lập — LUÔN ONLINE kể cả khi nhà mất điện &amp; mất mạng</div>
         </div>
       </div>
-      <div class="h-right">
-        <button class="btn" id="refreshBtn">Kiểm ngay</button>
+      <div class="hr">
+        <button class="btn" id="refBtn">Kiểm ngay</button>
         <button class="btn" id="themeBtn">Ban đêm</button>
+        <div class="sbadge" id="sBadge"><span class="dot"></span><span id="sText">Đang kiểm tra</span></div>
         <div class="clk">
-          <div class="t" id="clkTime">--:--:--</div>
-          <div class="d" id="clkDate">--/--/----</div>
+          <div class="t" id="clkT">--:--:--</div>
+          <div class="d" id="clkD">--/--/----</div>
         </div>
       </div>
     </header>
 
-    <section class="hero" id="heroBox">
-      <div class="hero-l">
-        <span class="pulse"></span>
-        <div>
-          <div class="hero-title" id="heroTitle">Đang kiểm tra trực tiếp toàn hệ thống...</div>
-          <div class="hero-sub" id="heroSub">Tự đo realtime mỗi 10 giây + đồng bộ nhật ký Đám mây 24/24</div>
-        </div>
-      </div>
-      <div class="pill" id="heroPill">Đang quét...</div>
-    </section>
-
-    <section class="layers">
-      <div class="card layer" id="l1Card">
-        <div class="ctop"><span class="clbl">1. Máy chủ PC Thùng (Chính)</span><span class="chip" id="l1Chip">Đang kiểm</span></div>
-        <div class="cdesc" id="l1Desc">Đang xác minh trạng thái PC Thùng...</div>
-      </div>
-      <div class="card layer" id="l2Card">
-        <div class="ctop"><span class="clbl">2. Dự phòng Zf4 (4G/5G)</span><span class="chip" id="l2Chip">Đang kiểm</span></div>
-        <div class="cdesc" id="l2Desc">Tự gánh thay khi PC mất điện hoặc đứt cáp quang.</div>
-      </div>
-      <div class="card layer blue">
-        <div class="ctop"><span class="clbl">3. Cloud Monitor &amp; Telegram</span><span class="chip blue">Luôn Online 24/24</span></div>
-        <div class="cdesc" id="l3Desc">Chạy độc lập trên máy chủ Đám mây. Tự bắn cảnh báo Telegram nếu cả PC &amp; Zf4 cùng mất kết nối.</div>
-      </div>
-    </section>
-
-    <section class="grid2">
-      <div class="card">
-        <div class="ctop">
-          <span class="clbl">Trạng thái dịch vụ trực tiếp (Realtime 10s)</span>
-          <span class="chip" id="liveBadge">Đang đo...</span>
-        </div>
-        <div class="svc-list" id="svcList"></div>
-      </div>
-
-      <div class="card">
-        <div class="ctop">
-          <span class="clbl">Độ ổn định 24 giờ (Cloud Watchdog)</span>
-          <span class="chip ok" id="upPct">--%</span>
-        </div>
-        <div class="cdesc" id="cloudMeta">Đang tải lịch sử 24h từ Cloud...</div>
-        <div class="uptime-bar" id="upBar"></div>
-        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-3);margin-top:5px">
-          <span>24 giờ trước</span>
-          <span>🟢 PC · 🟡 Zf4 5G · 🔴 Mất cả 2</span>
-          <span>Hiện tại</span>
-        </div>
-
-        <div class="ctop" style="margin-top:14px">
-          <span class="clbl">Nhật ký chuyển đổi &amp; sự cố</span>
-        </div>
-        <div class="ev-list" id="evList"></div>
-      </div>
-    </section>
-
-    <div class="foot">
-      Trang Đám mây bảo mật: chỉ hiển thị trạng thái hạ tầng Xanh/Đỏ (không chứa thông tin khách hàng, SĐT hay IP nội bộ).
+    <div class="inc" id="incBar">
+      <span id="incTxt">KHẨN CẤP: Cả PC Thùng &amp; Zf4 đều mất kết nối!</span>
+      <span>Kiểm tra điện nhà, dây LAN &amp; pin/4G của Zf4</span>
     </div>
+
+    <!-- 4 Ô TỔNG QUAN -->
+    <section class="sum-grid">
+      <div class="scard">
+        <div class="stop"><span class="slbl">Nút đang gánh hệ thống</span><span class="chip up" id="kNodeChip">Đang đo</span></div>
+        <div class="sval txt" id="kNodeVal">--</div>
+        <div class="ssub" id="kNodeSub">Đo trực tiếp realtime 10 giây/lần</div>
+      </div>
+      <div class="scard">
+        <div class="stop"><span class="slbl">Hệ thống đang chạy</span><span class="chip blue">Tối đa 15 Home</span></div>
+        <div class="sval" id="kHomeVal">3 / 3 Home</div>
+        <div class="ssub" id="kHomeSub">Dịch vụ công khai: --</div>
+      </div>
+      <div class="scard">
+        <div class="stop"><span class="slbl">Độ ổn định 24 giờ</span><span class="chip up" id="kUpChip">Cloud 5p</span></div>
+        <div class="sval" id="kUpVal">--%</div>
+        <div class="ssub" id="kUpSub">Độ trễ Web: --</div>
+      </div>
+      <div class="scard">
+        <div class="stop"><span class="slbl">Bảo vệ 3 Tầng</span><span class="chip blue" id="kSafeChip">Luôn Online</span></div>
+        <div class="sval txt" id="kSafeVal">PC → Zf4 5G → Cloud</div>
+        <div class="ssub" id="kSafeSub">Cloud Watchdog tự bắn Telegram khi sập cả 2</div>
+      </div>
+    </section>
+
+    <!-- 2 CỘT TRỌN 1 MÀN HÌNH -->
+    <section class="wb">
+      <div class="wbl">
+        <section class="hgrid">
+          <article class="hcard owner" id="c01">
+            <div class="hhead">
+              <div><div class="hname">Trên Tầng Mây</div><div class="hmeta" id="m01">Home chính #01 · trentangmay.com</div></div>
+              <span class="chip up" id="ch01">Đang kiểm</span>
+            </div>
+            <div class="sgrid" id="sg01"></div>
+          </article>
+
+          <article class="hcard" id="c02">
+            <div class="hhead">
+              <div><div class="hname">Anh Phước · Bản Mây</div><div class="hmeta">Đối tác #02 · banmay-zalo.trentangmay.com</div></div>
+              <span class="chip up" id="ch02">Đang kiểm</span>
+            </div>
+            <div class="sgrid" id="sg02"></div>
+          </article>
+
+          <article class="hcard" id="c03">
+            <div class="hhead">
+              <div><div class="hname">Anh Công · Sky-View</div><div class="hmeta">Đối tác #03 · homestay-booking-beta.vercel.app</div></div>
+              <span class="chip up" id="ch03">Đang kiểm</span>
+            </div>
+            <div class="sgrid" id="sg03"></div>
+          </article>
+
+          <div class="expand">
+            <div class="t">+ Còn trống 12 suất mở rộng (04 → 15)</div>
+            <div class="d">Bản Cloud bảo mật: chỉ hiển thị đèn hạ tầng Xanh/Đỏ (không chứa khách Zalo, SĐT hay IP nội bộ). Ở nhà TV Sony tự mở bảng đầy đủ PC/Zf4.</div>
+          </div>
+        </section>
+
+        <div class="dprow">
+          <div class="box">
+            <div class="bhead">
+              <span class="btitle">Dự phòng 1 · Nóng (Zf4 + 5G)</span>
+              <span class="chip up" id="dp1Chip">Đang kiểm</span>
+            </div>
+            <div class="bbody" id="dp1Body">Đang đối chiếu nút đang chạy (PC Thùng hay Zf4 5G)...</div>
+          </div>
+          <div class="box">
+            <div class="bhead">
+              <span class="btitle">Luồng Chuyển Mạch 3 Tầng</span>
+              <span class="chip blue" id="dp2Chip">Tự động 24/24</span>
+            </div>
+            <div class="pipe">
+              <div class="pnode" id="pPc">1. PC Thùng</div><span>→</span>
+              <div class="pnode" id="pZf4">2. Zf4 5G</div><span>→</span>
+              <div class="pnode blue" id="pCloud">3. Cloud 24/24</div>
+            </div>
+            <div class="bbody" id="dp2Body">Tự bắn Telegram từ Đám mây nếu cả PC &amp; Zf4 cùng mất kết nối.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wbr">
+        <div class="box">
+          <div class="bhead">
+            <span class="btitle">Biểu đồ ổn định 24 giờ (Cloud Watchdog)</span>
+            <span class="chip up" id="barChip">100%</span>
+          </div>
+          <div class="bbody" id="barMeta">Đang tải dữ liệu từ Cloud...</div>
+          <div class="ubar" id="uBar"></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3)">
+            <span>24 giờ trước</span><span>🟢 PC · 🟡 Zf4 5G · 🔴 Sập cả 2</span><span>Hiện tại</span>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="bhead">
+            <span class="btitle">Mốc ghi nhận 2 máy chủ ở nhà</span>
+            <span class="chip blue">Độc lập Đám mây</span>
+          </div>
+          <div class="bbody" id="seenBody">Đang tải...</div>
+        </div>
+
+        <div class="box" style="flex:1">
+          <div class="bhead">
+            <span class="btitle">Nhật ký chuyển đổi &amp; Sự kiện Cloud</span>
+            <span style="font-size:11.5px;color:var(--ink-3)">Cập nhật 10s</span>
+          </div>
+          <div class="evlist" id="evList"></div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script>
@@ -196,10 +273,11 @@
     const fmtVN = iso => iso ? new Date(iso).toLocaleString('vi-VN', { timeZone:'Asia/Ho_Chi_Minh', hour12:false }) : 'Chưa ghi nhận';
     const fmtHM = iso => iso ? new Date(iso).toLocaleTimeString('vi-VN', { timeZone:'Asia/Ho_Chi_Minh', hour:'2-digit', minute:'2-digit', hour12:false }) : '--:--';
 
-    // Theme
     const themeBtn = document.getElementById('themeBtn');
-    const savedTheme = localStorage.getItem('ttm_cloud_theme') || 'light';
-    if (savedTheme === 'dark') { document.documentElement.setAttribute('data-theme', 'dark'); themeBtn.textContent = 'Ban ngày'; }
+    if ((localStorage.getItem('ttm_cloud_theme') || 'light') === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Ban ngày';
+    }
     themeBtn.onclick = () => {
       const dark = document.documentElement.getAttribute('data-theme') === 'dark';
       document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
@@ -207,12 +285,12 @@
       themeBtn.textContent = dark ? 'Ban đêm' : 'Ban ngày';
     };
 
-    function tickClock() {
+    function tick() {
       const d = new Date();
-      document.getElementById('clkTime').textContent = d.toLocaleTimeString('vi-VN', { timeZone:'Asia/Ho_Chi_Minh', hour12:false });
-      document.getElementById('clkDate').textContent = d.toLocaleDateString('vi-VN', { weekday:'short', day:'2-digit', month:'2-digit', year:'numeric', timeZone:'Asia/Ho_Chi_Minh' });
+      document.getElementById('clkT').textContent = d.toLocaleTimeString('vi-VN', { timeZone:'Asia/Ho_Chi_Minh', hour12:false });
+      document.getElementById('clkD').textContent = d.toLocaleDateString('vi-VN', { weekday:'short', day:'2-digit', month:'2-digit', year:'numeric', timeZone:'Asia/Ho_Chi_Minh' });
     }
-    tickClock(); setInterval(tickClock, 1000);
+    tick(); setInterval(tick, 1000);
 
     function fetchWithTimeout(url, ms) {
       if (typeof AbortController === 'undefined') return fetch(url, { cache:'no-store' });
@@ -235,7 +313,11 @@
       }
     }
 
-    async function refreshAll() {
+    function tileHtml(name, state, ms) {
+      return `<div class="stile ${state}"><span class="stile-l"><span class="sdot"></span><span>${esc(name)}</span></span><span class="sms">${state==='up' && ms!=null ? ms+'ms' : (state==='down' ? 'LỖI' : '')}</span></div>`;
+    }
+
+    async function refresh() {
       const [cloudRes, wLive, pLive, z2Live] = await Promise.all([
         fetchWithTimeout('./status.json?t=' + Date.now(), 7000).then(r => r.ok ? r.json() : null).catch(() => null),
         liveProbe('https://trentangmay.com/api/health'),
@@ -245,127 +327,141 @@
 
       const cloud = cloudRes || { mode:'unknown', services:[], history:[], incidents:[], uptime24hPct:100 };
       const cMap = Object.fromEntries((cloud.services || []).map(s => [s.id, s]));
-
       const activeNode = wLive.node || pLive.node || z2Live.node || (wLive.ok || pLive.ok ? 'unknown' : 'offline');
       const anyHomeUp = wLive.ok || pLive.ok || z2Live.ok;
-      let liveMode = 'both-down';
-      if (!anyHomeUp) liveMode = 'both-down';
-      else if (activeNode === 'zf4-5g') liveMode = (wLive.ok && pLive.ok) ? 'zf4-failover' : 'degraded';
-      else if (activeNode === 'pc-thung') liveMode = (wLive.ok && pLive.ok) ? 'pc-primary' : 'degraded';
-      else liveMode = (wLive.ok && pLive.ok) ? 'pc-primary' : 'degraded';
+      const z1Ok = anyHomeUp ? (cMap.zalo01 ? cMap.zalo01.ok : wLive.ok) : false;
+      const bkOk = cMap.booking ? cMap.booking.ok : true;
 
-      // Hero banner
-      const hero = document.getElementById('heroBox');
-      const hT = document.getElementById('heroTitle');
-      const hS = document.getElementById('heroSub');
-      const hP = document.getElementById('heroPill');
-      if (liveMode === 'pc-primary') {
-        hero.className = 'hero';
-        hT.textContent = '🟢 HỆ THỐNG ĐANG CHẠY CHÍNH TRÊN PC THÙNG';
-        hS.textContent = 'Mọi dịch vụ trực tiếp đều Xanh · Zf4 5G đang trực Standby dự phòng nóng.';
-        hP.textContent = `Realtime · ${wLive.ms}ms`;
-      } else if (liveMode === 'zf4-failover') {
-        hero.className = 'hero warn';
-        hT.textContent = '⚡ ĐANG GÁNH THAY TRÊN ZF4 DỰ PHÒNG (4G/5G)';
-        hS.textContent = 'PC Thùng đang tắt điện hoặc mất mạng nhà — Zf4 5G đã tự động giữ sống toàn bộ Web, Điện & Zalo!';
-        hP.textContent = `Zf4 5G Active · ${wLive.ms}ms`;
-      } else if (liveMode === 'both-down') {
-        hero.className = 'hero crit';
-        hT.textContent = '🔴 KHẨN CẤP: CẢ PC THÙNG & ZF4 5G ĐỀU MẤT KẾT NỐI';
-        hS.textContent = 'Không nhận được phản hồi từ cả PC Thùng lẫn Zf4! Hãy kiểm tra điện nhà, dây mạng và pin/4G của Zf4.';
-        hP.textContent = 'OFFLINE CẢ 2 ĐẦU';
+      let mode = 'both-down';
+      if (!anyHomeUp) mode = 'both-down';
+      else if (activeNode === 'zf4-5g') mode = (wLive.ok && pLive.ok) ? 'zf4-failover' : 'degraded';
+      else if (activeNode === 'pc-thung') mode = (wLive.ok && pLive.ok) ? 'pc-primary' : 'degraded';
+      else mode = (wLive.ok && pLive.ok) ? 'pc-primary' : 'degraded';
+
+      // Header badge & incident bar
+      const sb = document.getElementById('sBadge'), st = document.getElementById('sText');
+      const inc = document.getElementById('incBar');
+      inc.classList.toggle('show', mode === 'both-down');
+      if (mode === 'pc-primary') {
+        sb.className = 'sbadge'; st.textContent = 'PC Thùng Xanh 100%';
+      } else if (mode === 'zf4-failover') {
+        sb.className = 'sbadge warn'; st.textContent = '⚡ Đang gánh thay trên Zf4 5G';
+      } else if (mode === 'both-down') {
+        sb.className = 'sbadge crit'; st.textContent = 'MẤT KẾT NỐI CẢ PC & ZF4!';
       } else {
-        hero.className = 'hero warn';
-        hT.textContent = '⚠️ HỆ THỐNG CẢNH BÁO MỘT PHẦN';
-        hS.textContent = 'Một số dịch vụ đang phản hồi chậm hoặc tạm gián đoạn — xem chi tiết bên dưới.';
-        hP.textContent = 'Cần kiểm tra';
+        sb.className = 'sbadge warn'; st.textContent = 'Cảnh báo một phần';
       }
 
-      // 3 Layers
-      const l1 = document.getElementById('l1Card'), l1c = document.getElementById('l1Chip'), l1d = document.getElementById('l1Desc');
-      const l2 = document.getElementById('l2Card'), l2c = document.getElementById('l2Chip'), l2d = document.getElementById('l2Desc');
-      if (liveMode === 'pc-primary') {
-        l1.className = 'card layer ok'; l1c.className = 'chip ok'; l1c.textContent = 'Đang chạy chính';
-        l1d.textContent = 'PC Thùng hoạt động bình thường, nhận trực tiếp toàn bộ truy cập từ Cloudflare Tunnel.';
-        l2.className = 'card layer ok'; l2c.className = 'chip ok'; l2c.textContent = 'Standby sẵn sàng';
-        l2d.textContent = 'Zf4 4G/5G đang ngủ đông trực gác, tự bật gánh thay sau ~80 giây nếu PC mất điện/mạng.';
-      } else if (liveMode === 'zf4-failover') {
-        l1.className = 'card layer crit'; l1c.className = 'chip crit'; l1c.textContent = 'Mất điện / Mất mạng';
-        l1d.textContent = 'PC Thùng hiện không phản hồi. Lần cuối thấy PC: ' + fmtVN(cloud.lastPcSeenAt);
-        l2.className = 'card layer warn'; l2c.className = 'chip warn'; l2c.textContent = '⚡ Đang gánh thay';
-        l2d.textContent = 'Zf4 (4G/5G) đang gánh sống toàn bộ hệ thống và sẽ tự nhường lại khi PC có điện + mạng.';
-      } else if (liveMode === 'both-down') {
-        l1.className = 'card layer crit'; l1c.className = 'chip crit'; l1c.textContent = 'MẤT KẾT NỐI';
-        l1d.textContent = 'PC Thùng không phản hồi. Lần cuối thấy PC: ' + fmtVN(cloud.lastPcSeenAt);
-        l2.className = 'card layer crit'; l2c.className = 'chip crit'; l2c.textContent = 'MẤT KẾT NỐI';
-        l2d.textContent = 'Zf4 5G cũng không phản hồi! Lần cuối thấy Zf4: ' + fmtVN(cloud.lastZf4SeenAt);
+      // 4 KPIs
+      const knC = document.getElementById('kNodeChip'), knV = document.getElementById('kNodeVal'), knS = document.getElementById('kNodeSub');
+      if (mode === 'pc-primary') {
+        knC.className='chip up'; knC.textContent='Chạy chính';
+        knV.textContent='🖥 PC Thùng'; knS.textContent='i5-14400 · Phản hồi ' + wLive.ms + 'ms';
+      } else if (mode === 'zf4-failover') {
+        knC.className='chip warn'; knC.textContent='Dự phòng 5G';
+        knV.textContent='⚡ Zf4 (4G/5G)'; knS.textContent='PC tắt/mất mạng · Zf4 gánh thay (' + wLive.ms + 'ms)';
+      } else if (mode === 'both-down') {
+        knC.className='chip down'; knC.textContent='OFFLINE';
+        knV.textContent='🔴 Mất cả 2 đầu'; knS.textContent='Cả PC Thùng lẫn Zf4 không phản hồi!';
       } else {
-        l1.className = 'card layer warn'; l1c.className = 'chip warn'; l1c.textContent = activeNode === 'pc-thung' ? 'Cảnh báo' : 'Ngoại tuyến';
-        l1d.textContent = 'Kiểm tra chi tiết các dịch vụ ở bảng bên dưới.';
-        l2.className = 'card layer warn'; l2c.className = 'chip warn'; l2c.textContent = activeNode === 'zf4-5g' ? 'Đang gánh (thiếu dịch vụ)' : 'Standby';
-        l2d.textContent = 'Zf4 dự phòng nóng 4G/5G.';
+        knC.className='chip warn'; knC.textContent='Cảnh báo';
+        knV.textContent=activeNode==='zf4-5g'?'⚡ Zf4 5G':'🖥 PC Thùng'; knS.textContent='Một dịch vụ đang lỗi';
       }
 
-      // Services list
-      const zalo01Ok = anyHomeUp ? (cMap.zalo01 ? cMap.zalo01.ok : wLive.ok) : false;
-      const bookingOk = cMap.booking ? cMap.booking.ok : true;
-      const rows = [
-        { name:'Website trentangmay.com', home:'01 · Trên Tầng Mây', ok:wLive.ok, ms:wLive.ms, status:wLive.status, node:wLive.node, mode:'Realtime' },
-        { name:'Điện & Mặt trời (dien.trentangmay.com)', home:'01 · Trên Tầng Mây', ok:pLive.ok, ms:pLive.ms, status:pLive.status, node:pLive.node, mode:'Realtime' },
-        { name:'Cầu nối Zalo #01 (Trên Tầng Mây)', home:'01 · Trên Tầng Mây', ok:zalo01Ok, ms:cMap.zalo01?.ms || wLive.ms, status:zalo01Ok ? 200 : 530, node:activeNode, mode:'Cloud+Live' },
-        { name:'Cầu nối Zalo #02 (Anh Phước · Bản Mây)', home:'02 · Đối tác #02', ok:z2Live.ok, ms:z2Live.ms, status:z2Live.status, node:z2Live.node, mode:'Realtime' },
-        { name:'App Booking (Cloud Vercel · Độc lập)', home:'01/02/03 · Cloud', ok:bookingOk, ms:cMap.booking?.ms || null, status:cMap.booking?.status || 200, node:'vercel-cloud', mode:'Cloud 5p' },
+      const pubUp = [wLive.ok, pLive.ok, z1Ok, z2Live.ok, bkOk].filter(Boolean).length;
+      document.getElementById('kHomeVal').textContent = (anyHomeUp ? '3 / 3 Home' : '1 / 3 (Cloud)');
+      document.getElementById('kHomeSub').textContent = `Dịch vụ công khai: ${pubUp}/5 Xanh`;
+
+      const pct = cloud.uptime24hPct != null ? cloud.uptime24hPct : 100;
+      document.getElementById('kUpVal').textContent = pct + '%';
+      document.getElementById('kUpSub').textContent = wLive.ok ? `Web ${wLive.ms}ms · Điện ${pLive.ms}ms` : 'Web đang mất kết nối';
+      document.getElementById('kUpChip').className = 'chip ' + (pct >= 99 ? 'up' : 'warn');
+
+      // Cards 01, 02, 03
+      const s01 = [
+        ['Website', wLive.ok ? 'up' : 'down', wLive.ms],
+        ['App Booking', bkOk ? 'up' : 'down', cMap.booking?.ms || null],
+        ['Bot Zalo', z1Ok ? 'up' : 'down', cMap.zalo01?.ms || wLive.ms],
+        ['Điện mặt trời', pLive.ok ? 'up' : 'down', pLive.ms],
       ];
-      const upCnt = rows.filter(r => r.ok).length;
-      const lb = document.getElementById('liveBadge');
-      lb.className = 'chip ' + (upCnt === rows.length ? 'ok' : (upCnt <= 1 ? 'crit' : 'warn'));
-      lb.textContent = `${upCnt}/${rows.length} Xanh`;
+      const u01 = s01.filter(x => x[1]==='up').length;
+      document.getElementById('c01').className = 'hcard owner ' + (u01===4 ? '' : (u01>0 ? 'warn' : 'down'));
+      document.getElementById('ch01').className = 'chip ' + (u01===4 ? 'up' : (u01>0 ? 'warn' : 'down'));
+      document.getElementById('ch01').textContent = `Đang chạy (${u01}/4)`;
+      document.getElementById('m01').textContent = `Home chính #01 · trentangmay.com · Nút: ${activeNode==='zf4-5g'?'Zf4 5G':(activeNode==='pc-thung'?'PC Thùng':'Ngoại tuyến')}`;
+      document.getElementById('sg01').innerHTML = s01.map(x => tileHtml(x[0], x[1], x[2])).join('');
 
-      document.getElementById('svcList').innerHTML = rows.map(r => {
-        const nodeTxt = r.node === 'pc-thung' ? 'PC Thùng' : (r.node === 'zf4-5g' ? 'Zf4 5G' : (r.node === 'vercel-cloud' ? 'Vercel Cloud' : (r.ok ? 'Online' : 'Mất kết nối')));
-        return `
-          <div class="svc ${r.ok ? 'ok' : 'crit'}">
-            <div class="svc-l">
-              <span class="dot"></span>
-              <div>
-                <div class="svc-n">${esc(r.name)}</div>
-                <div class="svc-h">${esc(r.home)} · Chạy tại: <b>${esc(nodeTxt)}</b></div>
-              </div>
-            </div>
-            <div class="svc-r">
-              <div>${r.ok ? 'ONLINE' : 'MẤT KẾT NỐI'}</div>
-              <div style="font-size:11.5px;color:var(--ink-3)">${r.ok && r.ms ? r.ms + 'ms' : ('HTTP ' + (r.status || 'ERR'))}</div>
-            </div>
-          </div>
-        `;
-      }).join('');
+      const s02 = [
+        ['Website', 'standby', null],
+        ['App Booking', 'standby', null],
+        ['Bot Zalo', z2Live.ok ? 'up' : 'down', z2Live.ms],
+        ['FB & TikTok', 'standby', null],
+        ['Cloudflare Tunnel', z2Live.ok ? 'up' : 'down', z2Live.ms],
+      ];
+      const u02 = z2Live.ok ? 2 : 0;
+      document.getElementById('c02').className = 'hcard ' + (u02===2 ? '' : 'down');
+      document.getElementById('ch02').className = 'chip ' + (u02===2 ? 'up' : 'down');
+      document.getElementById('ch02').textContent = u02===2 ? 'Đang chạy (2/2)' : 'Mất kết nối (0/2)';
+      document.getElementById('sg02').innerHTML = s02.map(x => tileHtml(x[0], x[1], x[2])).join('');
 
-      // 24h Cloud Watchdog bar
-      document.getElementById('upPct').textContent = (cloud.uptime24hPct != null ? cloud.uptime24hPct : 100) + '%';
-      document.getElementById('cloudMeta').textContent = cloud.checkedAt
-        ? `Cloud Watchdog kiểm gần nhất: ${fmtVN(cloud.checkedAt)} (${(cloud.history || []).length} điểm / 24h)`
-        : 'Đang chờ lượt kiểm đầu tiên từ Cloud Watchdog...';
-      const hist = (cloud.history || []).slice(-72);
-      const padCount = Math.max(0, 48 - hist.length);
-      document.getElementById('upBar').innerHTML =
-        '<div class="ub"></div>'.repeat(padCount) +
+      const s03 = [
+        ['Website', 'standby', null],
+        ['App Booking', bkOk ? 'up' : 'down', cMap.booking?.ms || null],
+        ['Bot Zalo', 'standby', null],
+        ['FB & TikTok', 'standby', null],
+      ];
+      document.getElementById('c03').className = 'hcard ' + (bkOk ? '' : 'down');
+      document.getElementById('ch03').className = 'chip ' + (bkOk ? 'up' : 'down');
+      document.getElementById('ch03').textContent = bkOk ? 'Đang chạy (1/1)' : 'Lỗi (0/1)';
+      document.getElementById('sg03').innerHTML = s03.map(x => tileHtml(x[0], x[1], x[2])).join('');
+
+      // DP1 & 3-tier pipeline
+      const dp1c = document.getElementById('dp1Chip'), dp1b = document.getElementById('dp1Body');
+      const pPc = document.getElementById('pPc'), pZf4 = document.getElementById('pZf4');
+      if (mode === 'pc-primary') {
+        dp1c.className='chip up'; dp1c.textContent='Standby sẵn sàng';
+        dp1b.innerHTML = 'PC Thùng đang chạy chính. Zf4 5G trực gác 24/24, tự bật gánh thay sau ~80s nếu mất điện/mạng.';
+        pPc.className='pnode ok'; pZf4.className='pnode ok';
+      } else if (mode === 'zf4-failover') {
+        dp1c.className='chip warn'; dp1c.textContent='⚡ Đang gánh thay';
+        dp1b.innerHTML = '<b>Zf4 (4G/5G)</b> đang gánh sống 100% hệ thống thay PC Thùng! Khi PC có điện + mạng lại, Zf4 tự nhường.';
+        pPc.className='pnode crit'; pZf4.className='pnode warn';
+      } else {
+        dp1c.className='chip down'; dp1c.textContent='Mất kết nối';
+        dp1b.innerHTML = '<b>KHẨN CẤP:</b> Cả PC Thùng lẫn Zf4 5G đều không phản hồi! Cloud Watchdog tự bắn cảnh báo Telegram.';
+        pPc.className='pnode crit'; pZf4.className='pnode crit';
+      }
+
+      // Right column: 24h bar + last seen + events
+      document.getElementById('barChip').textContent = pct + '%';
+      document.getElementById('barMeta').textContent = cloud.checkedAt
+        ? `Cloud kiểm gần nhất: ${fmtVN(cloud.checkedAt)} (${(cloud.history||[]).length} điểm / 24h)`
+        : 'Đang chờ lượt kiểm Cloud...';
+      const hist = (cloud.history || []).slice(-60);
+      const pad = Math.max(0, 40 - hist.length);
+      document.getElementById('uBar').innerHTML =
+        '<div class="ub"></div>'.repeat(pad) +
         hist.map(h => {
-          const cls = h.mode === 'pc-primary' ? 'pc' : (h.mode === 'zf4-failover' ? 'zf4' : (h.mode === 'both-down' ? 'down' : 'deg'));
+          const cls = h.mode==='pc-primary' ? 'pc' : (h.mode==='zf4-failover' ? 'zf4' : (h.mode==='both-down' ? 'down' : 'deg'));
           return `<div class="ub ${cls}" title="${esc(fmtVN(h.at))} — ${esc(h.mode)}"></div>`;
         }).join('');
 
-      const evs = (cloud.incidents || []).slice(0, 8);
+      document.getElementById('seenBody').innerHTML =
+        `• Lần cuối thấy <b>PC Thùng</b>: <b>${esc(fmtVN(cloud.lastPcSeenAt))}</b><br/>` +
+        `• Lần cuối thấy <b>Zf4 (5G)</b>: <b>${esc(fmtVN(cloud.lastZf4SeenAt))}</b>`;
+
+      const evs = (cloud.incidents || []).slice(0, 6);
       document.getElementById('evList').innerHTML = evs.length
         ? evs.map(e => {
-            const cls = e.to === 'both-down' ? 'crit' : (e.to === 'zf4-failover' ? 'warn' : 'ok');
-            return `<div class="ev ${cls}"><span class="ev-t">${fmtHM(e.at)}</span><span>${esc(e.message)}</span></div>`;
+            const cls = e.to==='both-down' ? 'crit' : (e.to==='zf4-failover' ? 'warn' : 'ok');
+            return `<div class="ev ${cls}"><span class="ts">${fmtHM(e.at)}</span><span>${esc(e.message)}</span></div>`;
           }).join('')
         : '<div class="ev">Chưa có sự cố nào được ghi nhận.</div>';
     }
 
-    document.getElementById('refreshBtn').onclick = refreshAll;
-    refreshAll();
-    setInterval(refreshAll, 10000);
+    document.getElementById('refBtn').onclick = refresh;
+    refresh();
+    setInterval(refresh, 10000);
   </script>
 </body>
 </html>
