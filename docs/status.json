@@ -1,0 +1,78 @@
+{
+  "checkedAt": "2026-12-18T11:29:01.759Z",
+  "mode": "zf4-failover",
+  "activeNode": "zf4-5g",
+  "uptime24hPct": 100,
+  "lastPcSeenAt": null,
+  "lastZf4SeenAt": "2026-12-18T11:29:01.759Z",
+  "lastDownAlertAt": null,
+  "services": [
+    {
+      "id": "web",
+      "name": "Website Trên Tầng Mây",
+      "home": "01 · Trên Tầng Mây",
+      "ok": true,
+      "status": 200,
+      "ms": 400,
+      "node": "zf4-5g",
+      "external": false
+    },
+    {
+      "id": "power",
+      "name": "Điện & Mặt trời",
+      "home": "01 · Trên Tầng Mây",
+      "ok": true,
+      "status": 200,
+      "ms": 369,
+      "node": "zf4-5g",
+      "external": false
+    },
+    {
+      "id": "zalo01",
+      "name": "Cầu nối Zalo #01",
+      "home": "01 · Trên Tầng Mây",
+      "ok": true,
+      "status": 401,
+      "ms": 362,
+      "node": null,
+      "external": false
+    },
+    {
+      "id": "zalo02",
+      "name": "Cầu nối Zalo #02 (Bản Mây)",
+      "home": "02 · Đối tác #02",
+      "ok": true,
+      "status": 200,
+      "ms": 360,
+      "node": "zf4-5g",
+      "external": false
+    },
+    {
+      "id": "booking",
+      "name": "App Booking (Cloud Vercel)",
+      "home": "Cloud Độc Lập",
+      "ok": true,
+      "status": 307,
+      "ms": 361,
+      "node": null,
+      "external": true
+    }
+  ],
+  "incidents": [
+    {
+      "at": "2026-12-18T11:29:01.759Z",
+      "from": "init",
+      "to": "zf4-failover",
+      "message": "Khởi tạo Cloud Watchdog — hiện đang chạy trên Zf4 Dự phòng (4G/5G)"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-18T11:29:01.759Z",
+      "mode": "zf4-failover",
+      "node": "zf4-5g",
+      "webMs": 400,
+      "coreUp": 3
+    }
+  ]
+}

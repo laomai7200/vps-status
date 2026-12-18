@@ -1,0 +1,41 @@
+name: Cloud Watchdog 24/24
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cloud-watchdog
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout status repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run out-of-band cloud health check
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node scripts/check-cloud.mjs
+
+      - name: Commit updated status.json
+        run: |
+          git config user.name "TTM Cloud Watchdog"
+          git config user.email "cloud-watchdog@users.noreply.github.com"
+          git add docs/status.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update cloud status [skip ci]"
+            git push
+          fi
