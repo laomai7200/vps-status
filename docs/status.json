@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-23T02:37:48.222Z",
-  "mode": "zf4-failover",
-  "activeNode": "zf4-5g",
+  "checkedAt": "2026-12-23T09:07:42.927Z",
+  "mode": "pc-primary",
+  "activeNode": "pc-thung",
   "uptime24hPct": 100,
-  "lastPcSeenAt": "2026-12-22T22:16:54.601Z",
+  "lastPcSeenAt": "2026-12-23T09:07:42.927Z",
   "lastZf4SeenAt": "2026-12-23T02:37:48.222Z",
   "lastDownAlertAt": null,
   "services": [
@@ -13,8 +13,8 @@
       "home": "01 · Trên Tầng Mây",
       "ok": true,
       "status": 200,
-      "ms": 388,
-      "node": "zf4-5g",
+      "ms": 1013,
+      "node": "pc-thung",
       "external": false
     },
     {
@@ -23,8 +23,8 @@
       "home": "01 · Trên Tầng Mây",
       "ok": true,
       "status": 200,
-      "ms": 857,
-      "node": "zf4-5g",
+      "ms": 845,
+      "node": "pc-thung",
       "external": false
     },
     {
@@ -33,7 +33,7 @@
       "home": "01 · Trên Tầng Mây",
       "ok": true,
       "status": 401,
-      "ms": 399,
+      "ms": 864,
       "node": null,
       "external": false
     },
@@ -43,8 +43,8 @@
       "home": "02 · Đối tác #02",
       "ok": true,
       "status": 200,
-      "ms": 846,
-      "node": "zf4-5g",
+      "ms": 859,
+      "node": "pc-thung",
       "external": false
     },
     {
@@ -53,12 +53,18 @@
       "home": "Cloud Độc Lập",
       "ok": true,
       "status": 307,
-      "ms": 961,
+      "ms": 926,
       "node": null,
       "external": true
     }
   ],
   "incidents": [
+    {
+      "at": "2026-12-23T09:07:42.927Z",
+      "from": "zf4-failover",
+      "to": "pc-primary",
+      "message": "Chuyển trạng thái: Zf4 Dự phòng (4G/5G) → PC Thùng (Chính)"
+    },
     {
       "at": "2026-12-23T02:37:48.222Z",
       "from": "pc-primary",
@@ -252,6 +258,13 @@
       "mode": "zf4-failover",
       "node": "zf4-5g",
       "webMs": 388,
+      "coreUp": 3
+    },
+    {
+      "at": "2026-12-23T09:07:42.927Z",
+      "mode": "pc-primary",
+      "node": "pc-thung",
+      "webMs": 1013,
       "coreUp": 3
     }
   ]
