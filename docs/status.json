@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-26T13:46:09.399Z",
-  "mode": "zf4-failover",
+  "checkedAt": "2026-12-26T18:28:45.036Z",
+  "mode": "degraded",
   "activeNode": "zf4-5g",
-  "uptime24hPct": 94.87,
+  "uptime24hPct": 92.5,
   "lastPcSeenAt": "2026-12-26T06:40:54.207Z",
-  "lastZf4SeenAt": "2026-12-26T13:46:09.399Z",
+  "lastZf4SeenAt": "2026-12-26T18:28:45.036Z",
   "lastDownAlertAt": null,
   "services": [
     {
@@ -13,7 +13,7 @@
       "home": "01 · Trên Tầng Mây",
       "ok": true,
       "status": 200,
-      "ms": 933,
+      "ms": 857,
       "node": "zf4-5g",
       "external": false
     },
@@ -23,17 +23,17 @@
       "home": "01 · Trên Tầng Mây",
       "ok": true,
       "status": 200,
-      "ms": 656,
-      "node": "pc-thung",
+      "ms": 884,
+      "node": "zf4-5g",
       "external": false
     },
     {
       "id": "zalo01",
       "name": "Cầu nối Zalo #01",
       "home": "01 · Trên Tầng Mây",
-      "ok": true,
-      "status": 401,
-      "ms": 656,
+      "ok": false,
+      "status": 502,
+      "ms": 826,
       "node": null,
       "external": false
     },
@@ -43,7 +43,7 @@
       "home": "02 · Đối tác #02",
       "ok": false,
       "status": 502,
-      "ms": 860,
+      "ms": 845,
       "node": null,
       "external": false
     },
@@ -53,12 +53,18 @@
       "home": "Cloud Độc Lập",
       "ok": true,
       "status": 307,
-      "ms": 765,
+      "ms": 800,
       "node": null,
       "external": true
     }
   ],
   "incidents": [
+    {
+      "at": "2026-12-26T18:28:45.036Z",
+      "from": "zf4-failover",
+      "to": "degraded",
+      "message": "Chuyển trạng thái: Zf4 Dự phòng (4G/5G) → Cảnh báo một phần"
+    },
     {
       "at": "2026-12-26T13:46:09.399Z",
       "from": "pc-primary",
@@ -375,6 +381,13 @@
       "node": "zf4-5g",
       "webMs": 933,
       "coreUp": 3
+    },
+    {
+      "at": "2026-12-26T18:28:45.036Z",
+      "mode": "degraded",
+      "node": "zf4-5g",
+      "webMs": 857,
+      "coreUp": 2
     }
   ]
 }
