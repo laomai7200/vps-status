@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-27T14:57:59.559Z",
-  "mode": "degraded",
-  "activeNode": "zf4-5g",
-  "uptime24hPct": 88.64,
-  "lastPcSeenAt": "2026-12-27T07:50:57.014Z",
+  "checkedAt": "2026-12-27T19:37:04.028Z",
+  "mode": "pc-primary",
+  "activeNode": "pc-thung",
+  "uptime24hPct": 88.89,
+  "lastPcSeenAt": "2026-12-27T19:37:04.028Z",
   "lastZf4SeenAt": "2026-12-27T14:57:59.559Z",
   "lastDownAlertAt": null,
   "services": [
@@ -13,8 +13,8 @@
       "home": "01 · Trên Tầng Mây",
       "ok": true,
       "status": 200,
-      "ms": 805,
-      "node": "zf4-5g",
+      "ms": 891,
+      "node": "pc-thung",
       "external": false
     },
     {
@@ -23,7 +23,7 @@
       "home": "01 · Trên Tầng Mây",
       "ok": true,
       "status": 200,
-      "ms": 728,
+      "ms": 836,
       "node": "pc-thung",
       "external": false
     },
@@ -31,9 +31,9 @@
       "id": "zalo01",
       "name": "Cầu nối Zalo #01",
       "home": "01 · Trên Tầng Mây",
-      "ok": false,
-      "status": 502,
-      "ms": 708,
+      "ok": true,
+      "status": 401,
+      "ms": 864,
       "node": null,
       "external": false
     },
@@ -41,10 +41,10 @@
       "id": "zalo02",
       "name": "Cầu nối Zalo #02 (Bản Mây)",
       "home": "02 · Đối tác #02",
-      "ok": true,
-      "status": 200,
-      "ms": 664,
-      "node": "pc-thung",
+      "ok": false,
+      "status": 502,
+      "ms": 864,
+      "node": null,
       "external": false
     },
     {
@@ -53,12 +53,18 @@
       "home": "Cloud Độc Lập",
       "ok": true,
       "status": 307,
-      "ms": 766,
+      "ms": 830,
       "node": null,
       "external": true
     }
   ],
   "incidents": [
+    {
+      "at": "2026-12-27T19:37:04.028Z",
+      "from": "degraded",
+      "to": "pc-primary",
+      "message": "Chuyển trạng thái: Cảnh báo một phần → PC Thùng (Chính)"
+    },
     {
       "at": "2026-12-27T14:57:59.559Z",
       "from": "pc-primary",
@@ -428,6 +434,13 @@
       "node": "zf4-5g",
       "webMs": 805,
       "coreUp": 2
+    },
+    {
+      "at": "2026-12-27T19:37:04.028Z",
+      "mode": "pc-primary",
+      "node": "pc-thung",
+      "webMs": 891,
+      "coreUp": 3
     }
   ]
 }
