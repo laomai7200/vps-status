@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-28T02:57:44.128Z",
-  "mode": "pc-primary",
-  "activeNode": "pc-thung",
-  "uptime24hPct": 89.36,
+  "checkedAt": "2026-12-28T11:09:45.647Z",
+  "mode": "degraded",
+  "activeNode": "unknown",
+  "uptime24hPct": 87.5,
   "lastPcSeenAt": "2026-12-28T02:57:44.128Z",
   "lastZf4SeenAt": "2026-12-27T14:57:59.559Z",
   "lastDownAlertAt": null,
@@ -13,8 +13,8 @@
       "home": "01 · Trên Tầng Mây",
       "ok": true,
       "status": 200,
-      "ms": 725,
-      "node": "pc-thung",
+      "ms": 753,
+      "node": "unknown",
       "external": false
     },
     {
@@ -23,17 +23,17 @@
       "home": "01 · Trên Tầng Mây",
       "ok": true,
       "status": 200,
-      "ms": 657,
-      "node": "pc-thung",
+      "ms": 706,
+      "node": "unknown",
       "external": false
     },
     {
       "id": "zalo01",
       "name": "Cầu nối Zalo #01",
       "home": "01 · Trên Tầng Mây",
-      "ok": true,
-      "status": 401,
-      "ms": 675,
+      "ok": false,
+      "status": 502,
+      "ms": 8324,
       "node": null,
       "external": false
     },
@@ -43,7 +43,7 @@
       "home": "02 · Đối tác #02",
       "ok": true,
       "status": 200,
-      "ms": 761,
+      "ms": 842,
       "node": "pc-thung",
       "external": false
     },
@@ -53,12 +53,18 @@
       "home": "Cloud Độc Lập",
       "ok": true,
       "status": 307,
-      "ms": 899,
+      "ms": 872,
       "node": null,
       "external": true
     }
   ],
   "incidents": [
+    {
+      "at": "2026-12-28T11:09:45.647Z",
+      "from": "pc-primary",
+      "to": "degraded",
+      "message": "Chuyển trạng thái: PC Thùng (Chính) → Cảnh báo một phần"
+    },
     {
       "at": "2026-12-27T19:37:04.028Z",
       "from": "degraded",
@@ -455,6 +461,13 @@
       "node": "pc-thung",
       "webMs": 725,
       "coreUp": 3
+    },
+    {
+      "at": "2026-12-28T11:09:45.647Z",
+      "mode": "degraded",
+      "node": "unknown",
+      "webMs": 753,
+      "coreUp": 2
     }
   ]
 }
