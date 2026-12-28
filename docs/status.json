@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-27T23:16:37.027Z",
+  "checkedAt": "2026-12-28T02:57:44.128Z",
   "mode": "pc-primary",
   "activeNode": "pc-thung",
-  "uptime24hPct": 89.13,
-  "lastPcSeenAt": "2026-12-27T23:16:37.027Z",
+  "uptime24hPct": 89.36,
+  "lastPcSeenAt": "2026-12-28T02:57:44.128Z",
   "lastZf4SeenAt": "2026-12-27T14:57:59.559Z",
   "lastDownAlertAt": null,
   "services": [
@@ -13,7 +13,7 @@
       "home": "01 · Trên Tầng Mây",
       "ok": true,
       "status": 200,
-      "ms": 792,
+      "ms": 725,
       "node": "pc-thung",
       "external": false
     },
@@ -23,7 +23,7 @@
       "home": "01 · Trên Tầng Mây",
       "ok": true,
       "status": 200,
-      "ms": 656,
+      "ms": 657,
       "node": "pc-thung",
       "external": false
     },
@@ -33,7 +33,7 @@
       "home": "01 · Trên Tầng Mây",
       "ok": true,
       "status": 401,
-      "ms": 719,
+      "ms": 675,
       "node": null,
       "external": false
     },
@@ -43,7 +43,7 @@
       "home": "02 · Đối tác #02",
       "ok": true,
       "status": 200,
-      "ms": 717,
+      "ms": 761,
       "node": "pc-thung",
       "external": false
     },
@@ -53,7 +53,7 @@
       "home": "Cloud Độc Lập",
       "ok": true,
       "status": 307,
-      "ms": 874,
+      "ms": 899,
       "node": null,
       "external": true
     }
@@ -447,6 +447,13 @@
       "mode": "pc-primary",
       "node": "pc-thung",
       "webMs": 792,
+      "coreUp": 3
+    },
+    {
+      "at": "2026-12-28T02:57:44.128Z",
+      "mode": "pc-primary",
+      "node": "pc-thung",
+      "webMs": 725,
       "coreUp": 3
     }
   ]
