@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-28T11:09:45.647Z",
-  "mode": "degraded",
-  "activeNode": "unknown",
-  "uptime24hPct": 87.5,
-  "lastPcSeenAt": "2026-12-28T02:57:44.128Z",
+  "checkedAt": "2026-12-28T21:31:19.208Z",
+  "mode": "pc-primary",
+  "activeNode": "pc-thung",
+  "uptime24hPct": 87.76,
+  "lastPcSeenAt": "2026-12-28T21:31:19.208Z",
   "lastZf4SeenAt": "2026-12-27T14:57:59.559Z",
   "lastDownAlertAt": null,
   "services": [
@@ -13,8 +13,8 @@
       "home": "01 · Trên Tầng Mây",
       "ok": true,
       "status": 200,
-      "ms": 753,
-      "node": "unknown",
+      "ms": 801,
+      "node": "pc-thung",
       "external": false
     },
     {
@@ -23,17 +23,17 @@
       "home": "01 · Trên Tầng Mây",
       "ok": true,
       "status": 200,
-      "ms": 706,
-      "node": "unknown",
+      "ms": 834,
+      "node": "pc-thung",
       "external": false
     },
     {
       "id": "zalo01",
       "name": "Cầu nối Zalo #01",
       "home": "01 · Trên Tầng Mây",
-      "ok": false,
-      "status": 502,
-      "ms": 8324,
+      "ok": true,
+      "status": 401,
+      "ms": 800,
       "node": null,
       "external": false
     },
@@ -43,7 +43,7 @@
       "home": "02 · Đối tác #02",
       "ok": true,
       "status": 200,
-      "ms": 842,
+      "ms": 808,
       "node": "pc-thung",
       "external": false
     },
@@ -53,12 +53,18 @@
       "home": "Cloud Độc Lập",
       "ok": true,
       "status": 307,
-      "ms": 872,
+      "ms": 910,
       "node": null,
       "external": true
     }
   ],
   "incidents": [
+    {
+      "at": "2026-12-28T21:31:19.208Z",
+      "from": "degraded",
+      "to": "pc-primary",
+      "message": "Chuyển trạng thái: Cảnh báo một phần → PC Thùng (Chính)"
+    },
     {
       "at": "2026-12-28T11:09:45.647Z",
       "from": "pc-primary",
@@ -468,6 +474,13 @@
       "node": "unknown",
       "webMs": 753,
       "coreUp": 2
+    },
+    {
+      "at": "2026-12-28T21:31:19.208Z",
+      "mode": "pc-primary",
+      "node": "pc-thung",
+      "webMs": 801,
+      "coreUp": 3
     }
   ]
 }
